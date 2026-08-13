@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoomie — Find Your Perfect Roomie</title>
+<meta name="description" content="Hoomie is the secure, verified platform for finding a compatible roommate and a place to call home — together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a href="#home" class="nav__brand">
+      <img src="logo.png" alt="Hoomie" class="nav__logo">
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#home" class="nav__link">Home</a>
+      <a href="#seekers" class="nav__link">Find a Roommate</a>
+      <a href="#listers" class="nav__link">List My Space</a>
+      <a href="#how-it-works" class="nav__link">How It Works</a>
+      <a href="#premium" class="nav__link">Premium</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="btn btn--ghost" data-modal-open="auth" data-auth-mode="login">Log In</button>
+      <button class="btn btn--primary" data-modal-open="auth" data-auth-mode="signup">Sign Up</button>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Compatibility-first roommate matching</span>
+        <h1 class="hero__title">Find Your Perfect <span class="text-coral">Roomie</span></h1>
+        <p class="hero__sub">
+          Hoomie helps you find a home and a roommate you actually get along with —
+          verified profiles, smart lifestyle matching, and a safer way to search from
+          anywhere in the world.
+        </p>
+        <div class="hero__stats" aria-hidden="true">
+          <div class="stat"><span class="stat__num">12,000+</span><span class="stat__label">verified profiles</span></div>
+          <div class="stat"><span class="stat__num">85%</span><span class="stat__label">avg. match compatibility</span></div>
+          <div class="stat"><span class="stat__num">40+</span><span class="stat__label">Medellín neighborhoods</span></div>
+        </div>
+      </div>
+
+      <!-- Signature: the fork — two literal paths -->
+      <div class="fork" role="group" aria-label="Choose your path">
+        <a href="#seekers" class="fork__path fork__path--seeker">
+          <span class="fork__icon">🏠</span>
+          <span class="fork__label">I'm looking for a roommate</span>
+          <span class="fork__sub">Find a room and a compatible match</span>
+          <span class="fork__cta">Find Your Roommate →</span>
+        </a>
+        <div class="fork__divider"><span>or</span></div>
+        <a href="#listers" class="fork__path fork__path--lister">
+          <span class="fork__icon">🔑</span>
+          <span class="fork__label">I have a space to share</span>
+          <span class="fork__sub">List your room and find the right person</span>
+          <span class="fork__cta">List Your Space →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEARCH BAR ============ -->
+  <section class="searchbar-section">
+    <div class="container">
+      <form class="searchbar" id="searchForm">
+        <div class="searchbar__field">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="Neighborhood or city zone">
+        </div>
+        <div class="searchbar__field">
+          <label for="moveIn">Move-in date</label>
+          <input type="date" id="moveIn">
+        </div>
+        <div class="searchbar__field">
+          <label for="budget">Monthly budget</label>
+          <input type="text" id="budget" placeholder="e.g. $600,000 COP">
+        </div>
+        <div class="searchbar__field">
+          <label for="stay">Length of stay</label>
+          <select id="stay">
+            <option value="">Any duration</option>
+            <option>Short term (1–3 months)</option>
+            <option>Medium term (3–6 months)</option>
+            <option>Long term (6+ months)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--coral searchbar__btn">Start Matching</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="problem section">
+    <div class="container problem__inner">
+      <div class="problem__text">
+        <span class="eyebrow eyebrow--dark">The old way is broken</span>
+        <h2>Finding a roommate shouldn't feel like a gamble</h2>
+        <p>Informal listings and group chats leave you guessing about who you're really
+        moving in with — different schedules, different standards, different expectations
+        about rent. Hoomie replaces the guesswork with verified profiles and real
+        compatibility data.</p>
+      </div>
+      <ul class="problem__list">
+        <li><span class="problem__mark">✕</span> Unverified listings and fake profiles</li>
+        <li><span class="problem__mark">✕</span> No way to check lifestyle fit before moving in</li>
+        <li><span class="problem__mark">✕</span> Awkward money conversations after the fact</li>
+        <li><span class="problem__mark">✕</span> Searching alone from another country or city</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how section" id="how-it-works">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">How it works</span>
+        <h2>Two paths, one home team</h2>
+        <p>Whether you're searching for a place or you already have one, Hoomie's process looks the same: verify, match, and move forward with confidence.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="How Hoomie works">
+        <button class="tabs__btn is-active" role="tab" aria-selected="true" data-tab="seeker" id="seekers">I'm a Roommate Seeker</button>
+        <button class="tabs__btn" role="tab" aria-selected="false" data-tab="lister" id="listers">I'm Listing a Space</button>
+      </div>
+
+      <div class="tabpanel is-active" data-panel="seeker" role="tabpanel">
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Build a verified profile</h3>
+            <p>Confirm your identity and, if relevant, your university or workplace. Share your lifestyle, budget, and move-in timeline.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Get compatibility-matched</h3>
+            <p>Hoomie's algorithm scores potential roommates and spaces on habits, schedule, cleanliness, and budget fit — not just square footage.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Message and move in</h3>
+            <p>Chat directly with your matches, agree on the details, and use Hoomie's rent-splitting guidance to start off on the right foot.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="tabpanel" data-panel="lister" role="tabpanel">
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>List your space</h3>
+            <p>Add photos, rent, house rules, and availability. Tell us about the roommate you're hoping to find.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Review verified matches</h3>
+            <p>See compatibility scores for every applicant, backed by identity verification and optional background checks.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Choose with confidence</h3>
+            <p>Message candidates, ask questions, and select the roommate who actually fits your household — not just whoever replied first.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPATIBILITY SIGNATURE ============ -->
+  <section class="match section match--dark">
+    <div class="container match__inner">
+      <div class="match__visual" aria-hidden="true">
+        <div class="score-ring" data-score="87">
+          <svg viewBox="0 0 120 120">
+            <circle class="score-ring__track" cx="60" cy="60" r="52"></circle>
+            <circle class="score-ring__fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-ring__num"><span class="score-ring__value">0</span>%</div>
+        </div>
+        <div class="match-card">
+          <div class="match-card__row"><span>Schedule</span><span class="tag tag--good">Aligned</span></div>
+          <div class="match-card__row"><span>Cleanliness</span><span class="tag tag--good">Aligned</span></div>
+          <div class="match-card__row"><span>Budget</span><span class="tag tag--good">Aligned</span></div>
+          <div class="match-card__row"><span>Pets</span><span class="tag tag--neutral">Flexible</span></div>
+        </div>
+      </div>
+      <div class="match__text">
+        <span class="eyebrow">Our differentiator</span>
+        <h2>Every match comes with a compatibility score</h2>
+        <p>No more guessing whether someone's habits fit yours. Hoomie weighs schedule, cleanliness standards, budget, and lifestyle preferences into a single, transparent score — so you know why a match makes sense before you ever say hello.</p>
+        <ul class="checklist">
+          <li>Lifestyle and habit-based matching</li>
+          <li>Budget and move-in date alignment</li>
+          <li>Pet, smoking, and schedule preferences</li>
+          <li>Adjustable filters for age range and gender preference</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">Core features</span>
+        <h2>Everything you need to search safely</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-card__icon">🛡️</span>
+          <h3>Verified profiles</h3>
+          <p>Identity, university, and workplace verification badges so you know who you're really talking to.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">🎯</span>
+          <h3>Smart filters</h3>
+          <p>Filter by budget, location, age range, gender preference, pets, smoking, and cleanliness.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">💬</span>
+          <h3>In-app messaging</h3>
+          <p>Message your matches directly once there's mutual interest — no need to share personal contact details early.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">💸</span>
+          <h3>Rent-splitting guidance</h3>
+          <p>Simple tools and tips to agree on shared costs before you move in, not after.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">⭐</span>
+          <h3>Ratings & reviews</h3>
+          <p>See feedback from previous roommate experiences to make an informed decision.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">📍</span>
+          <h3>Local housing tips</h3>
+          <p>Neighborhood guidance across Medellín so you can search zones that actually fit your life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORE / CARDS DEMO ============ -->
+  <section class="explore section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">See it in action</span>
+        <h2>Browse spaces, meet potential roomies</h2>
+      </div>
+
+      <div class="explore__grid" id="exploreGrid">
+        <!-- cards injected by script.js -->
+      </div>
+
+      <div class="explore__actions">
+        <button class="btn btn--outline" id="loadMoreBtn">Explore More Spaces</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST & SAFETY ============ -->
+  <section class="trust section trust--dark">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">A safer way to search</span>
+        <h2>Trust & verification, built in</h2>
+        <p>Hoomie was built because informal roommate searches are too risky to leave to chance.</p>
+      </div>
+      <div class="trust__grid">
+        <div class="trust__badge">
+          <span class="trust__icon">✔️</span>
+          <h3>Identity Verified</h3>
+          <p>Every profile confirms a real, matching identity before you can message.</p>
+        </div>
+        <div class="trust__badge">
+          <span class="trust__icon">🎓</span>
+          <h3>University / Work Verified</h3>
+          <p>Students and professionals can confirm their affiliation for extra confidence.</p>
+        </div>
+        <div class="trust__badge">
+          <span class="trust__icon">🔎</span>
+          <h3>Background Checked</h3>
+          <p>Optional background checks available for an added layer of safety.</p>
+        </div>
+        <div class="trust__badge">
+          <span class="trust__icon">🚩</span>
+          <h3>Anti-Fraud Tools</h3>
+          <p>Reporting and monitoring tools designed to keep listings and profiles genuine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREMIUM ============ -->
+  <section class="premium section" id="premium">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">Go further</span>
+        <h2>Free to start. Premium when you're ready to move faster.</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free</h3>
+          <p class="price-card__price">$0</p>
+          <p class="price-card__desc">Everything you need to start searching or listing.</p>
+          <ul class="price-card__list">
+            <li>Verified profile</li>
+            <li>Standard compatibility matching</li>
+            <li>Limited daily matches</li>
+            <li>In-app messaging</li>
+          </ul>
+          <button class="btn btn--outline" data-modal-open="auth" data-auth-mode="signup">Get Started</button>
+        </div>
+        <div class="price-card price-card--featured">
+          <span class="price-card__tag">Most popular</span>
+          <h3>Premium</h3>
+          <p class="price-card__price">Go Premium</p>
+          <p class="price-card__desc">For a faster, more thorough search.</p>
+          <ul class="price-card__list">
+            <li>Unlimited matches & swipes</li>
+            <li>Advanced filters</li>
+            <li>Priority visibility to landlords & roomies</li>
+            <li>Deeper compatibility insights</li>
+          </ul>
+          <button class="btn btn--coral" data-modal-open="premium">Go Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">Real matches</span>
+        <h2>Roomies who found their home team</h2>
+      </div>
+      <div class="testimonial-grid">
+        <blockquote class="testimonial">
+          <p>"I moved to Medellín knowing no one. Hoomie matched me with someone whose schedule and habits actually fit mine — we found our apartment together in two weeks."</p>
+          <footer>— Camila R., Exchange Student</footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"I had a spare room and no idea how to screen strangers safely. The verification badges gave me the confidence to actually message people back."</p>
+          <footer>— Julián T., Young Professional</footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"The compatibility score wasn't just a gimmick — our cleanliness and schedule scores were spot on. Zero conflicts, six months in."</p>
+          <footer>— Daniela P., Graduate Student</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq section">
+    <div class="container faq__inner">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--dark">Questions</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="accordion" id="accordion">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            How does the compatibility score work?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Hoomie compares lifestyle habits, schedules, cleanliness standards, budget, and preferences between two profiles to generate a transparent percentage score, so you understand exactly why a match was suggested.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Is verification required to use Hoomie?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Identity verification is required to message other users. University or workplace verification and background checks are optional but recommended for extra trust.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Can I use Hoomie from outside Colombia?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Yes. Hoomie is built for remote access, so you can verify your profile, browse spaces, and start matching with roommates in Medellín before you arrive.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            How much does listing a space cost?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Listing is free. Landlords and space-listers set their own monthly rent, and Premium is available for anyone who wants more visibility and matches.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            What happens after we match?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Once there's mutual interest, you can message each other directly in-app to ask questions, plan a visit, and agree on next steps.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta">
+    <div class="container final-cta__inner">
+      <h2>Your next home team is one match away.</h2>
+      <p>Join Hoomie and start matching with verified, compatible roommates today.</p>
+      <div class="final-cta__actions">
+        <button class="btn btn--coral" data-modal-open="auth" data-auth-mode="signup">Find Your Perfect Roomie</button>
+        <a href="#listers" class="btn btn--ghost-light">List My Space</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <img src="logo.png" alt="Hoomie" class="footer__logo">
+      <p>The secure way to find a compatible roommate — and a home — together.</p>
+      <div class="footer__social" aria-label="Hoomie on social media">
+        <a href="#" aria-label="Hoomie on Instagram" class="social-icon">IG</a>
+        <a href="#" aria-label="Hoomie on TikTok" class="social-icon">TT</a>
+        <a href="#" aria-label="Hoomie on Facebook" class="social-icon">FB</a>
+        <a href="#" aria-label="Hoomie on LinkedIn" class="social-icon">IN</a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#trust">Safety & Verification</a>
+    </div>
+    <div class="footer__col">
+      <h4>Support</h4>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#" data-modal-open="whatsapp">WhatsApp Support</a>
+    </div>
+    <div class="footer__col">
+      <h4>Legal</h4>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+
+    <div class="footer__help">
+      <h4>Need help?</h4>
+      <p>Questions, technical issues, or a problem with a roommate or listing? We're here for you.</p>
+      <a href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener" class="btn btn--whatsapp">
+        <span aria-hidden="true">💬</span> Chat with us on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="footer__bottom container">
+    <p>© <span id="year"></span> Hoomie. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="modalOverlay">
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal__close" data-modal-close aria-label="Close">×</button>
+    <h3 id="authTitle">Log In</h3>
+    <div class="modal__tabs">
+      <button class="modal__tab is-active" data-auth-tab="login">Log In</button>
+      <button class="modal__tab" data-auth-tab="signup">Sign Up</button>
+    </div>
+    <form class="modal__form" id="authForm">
+      <label>Email
+        <input type="email" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" required placeholder="••••••••">
+      </label>
+      <label class="signup-only" hidden>I am a...
+        <select>
+          <option>Roommate Seeker</option>
+          <option>Space Lister</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn--primary modal__submit">Continue</button>
+      <p class="modal__note">This is a front-end prototype — no account is created and no data is sent anywhere.</p>
+    </form>
+  </div>
+
+  <div class="modal" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+    <button class="modal__close" data-modal-close aria-label="Close">×</button>
+    <h3 id="premiumTitle">Go Premium</h3>
+    <p>Unlock unlimited matches, advanced filters, and priority visibility.</p>
+    <ul class="checklist">
+      <li>Unlimited matches & swipes</li>
+      <li>Advanced compatibility filters</li>
+      <li>Priority visibility in search results</li>
+      <li>Deeper profile insights</li>
+    </ul>
+    <button class="btn btn--coral modal__submit" id="premiumConfirm">Upgrade Now</button>
+    <p class="modal__note">This is a front-end prototype — no payment is processed.</p>
+  </div>
+
+  <div class="modal" id="spaceModal" role="dialog" aria-modal="true" aria-labelledby="spaceTitle">
+    <button class="modal__close" data-modal-close aria-label="Close">×</button>
+    <div id="spaceModalContent"></div>
+  </div>
+
+  <div class="modal" id="whatsappModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+    <button class="modal__close" data-modal-close aria-label="Close">×</button>
+    <h3 id="waTitle">Chat with Hoomie Support</h3>
+    <p>Reach our support team directly on WhatsApp for help with your account, a listing, or a roommate issue.</p>
+    <a href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener" class="btn btn--whatsapp modal__submit">Open WhatsApp</a>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
